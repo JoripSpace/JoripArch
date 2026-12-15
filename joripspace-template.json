@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "slug": "pace-mates",
+  "name": "페이스메이츠",
+  "version": "1.0.0",
+  "description": "토요일 아침 8시, 여의도 한강공원에서 만나는 러닝 모임입니다.",
+  "category": "community",
+  "source_root": ".",
+  "default_ref": "main",
+  "manifest_path": "joripspace-template.json"
+}
