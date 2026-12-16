@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
+  "template_id": "template_d4f60b355ffdc5b774492cc3",
   "slug": "pace-mates",
   "name": "페이스메이츠",
   "version": "1.0.0",
-  "description": "토요일 아침 8시, 여의도 한강공원에서 만나는 러닝 모임입니다.",
+  "description": "소식과 공지, 멤버 모집, 활동 기록, Q&A와 회원 가입을 갖춘 러닝 모임·동호회 커뮤니티 템플릿입니다.",
   "category": "community",
   "source_root": ".",
   "default_ref": "main",
