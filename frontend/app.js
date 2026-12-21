@@ -181,7 +181,7 @@ $('#contact-open').onclick=()=>$('#contact').showModal()
 function renderTransport(text){
  const box=$('#transport')
  box.replaceChildren()
- const kinds=[['지하철',/지하철|역/],['버스',/버스/],['주차',/주차|자가용|자동차/]]
+ const kinds=[['버스',/버스/],['지하철',/지하철|호선|역/],['주차',/주차|자가용|자동차/]]
  for(const line of (text||'').split('\n').map(s=>s.trim()).filter(Boolean)){
   const kind=kinds.find(([,re])=>re.test(line))?.[0]||'안내'
   const row=node('div')
