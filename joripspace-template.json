@@ -1,11 +1,10 @@
 {
   "schema_version": 1,
-  "template_id": "template_d4f60b355ffdc5b774492cc3",
-  "slug": "pace-mates",
-  "name": "조립러닝클럽",
-  "version": "1.0.1",
-  "description": "러닝 크루와 동호회를 위한 커뮤니티 홈페이지 템플릿입니다. 모집 일정과 활동 기록, 공지를 공유하고 신규 회원을 모집하세요.",
-  "category": "community",
+  "slug": "jorip-wedding",
+  "name": "조립청첩장",
+  "version": "1.0.0",
+  "description": "사진과 예식 정보, 오시는 길, 계좌번호를 담은 모바일 청첩장 템플릿입니다. 하객은 참석 여부를 보내고 방명록에 축하 메시지를 남길 수 있습니다.",
+  "category": "event",
   "source_root": ".",
   "default_ref": "main",
   "manifest_path": "joripspace-template.json"

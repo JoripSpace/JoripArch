@@ -180,12 +180,15 @@ app.use('*', async (c, next) => {
   const isAdminAsset = path.startsWith('/assets/') || path.startsWith('/media/') || path === '/favicon.svg' || path === '/favicon.ico' || path === '/health';
   const isPublicModuleRequest = /^\/(?:account|shop|cart|courses)(?:\/|$)/.test(path) || /^\/api\/payments(?:\/|$)/.test(path);
   const isAltchaChallenge = path === '/altcha/challenge';
-  const isAllowedRequest = isAdminRequest || isCmsDeliveryRequest || isAdminAsset || isPublicModuleRequest || isAltchaChallenge || path === '/';
+  // 공개 페이지의 방명록 글쓰기. 작성 가능 여부는 게시판의 글 작성 권한 설정이 결정한다.
+  const isPublicBoardWrite = (c.req.method === 'POST' && /^\/boards\/[a-z0-9-]+\/write$/.test(path))
+    || (c.req.method === 'GET' && /^\/api\/boards\/[a-z0-9-]+\/captcha$/.test(path));
+  const isAllowedRequest = isAdminRequest || isCmsDeliveryRequest || isAdminAsset || isPublicModuleRequest || isAltchaChallenge || isPublicBoardWrite || path === '/';
   const blockedPublicGet = !isAllowedRequest && c.req.method === 'GET' && !path.startsWith('/api/');
   if (!isAllowedRequest && !blockedPublicGet) {
     return c.json({ error: 'not_found' }, 404);
   }
-  const needsModuleContext = isAdminRequest || isCmsDeliveryRequest || isAltchaChallenge
+  const needsModuleContext = isAdminRequest || isCmsDeliveryRequest || isAltchaChallenge || isPublicBoardWrite
     || path.startsWith('/account') || path.startsWith('/shop') || path.startsWith('/cart')
     || path.startsWith('/courses') || path.startsWith('/api/payments') || path.startsWith('/media/attachments/');
   const internal = internalCmsRequests.get(c.req.raw);
@@ -196,7 +199,7 @@ app.use('*', async (c, next) => {
   ]);
   if (shellActor && !isSuperAdmin(shellActor.role)) enabledModules.delete('modules');
   if (isAdminRequest) c.set('adminLocale', await readAdminLocale(c, shellActor?.username));
-  const requiredModule = moduleForPath(path);
+  const requiredModule = isPublicBoardWrite ? 'posts' : moduleForPath(path);
   if (requiredModule && !enabledModules.has(requiredModule)) return c.notFound();
   c.set('enabledModuleIds', enabledModules);
   if (shellActor) {
