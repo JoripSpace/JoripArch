@@ -10,6 +10,7 @@ function add(name,bytes,type){
  page=page.replaceAll('/'+name,'/'+name+'?v='+version)
 }
 for(const name of ["hero","g0","g1","g2","g3","g4","g5"])add(name+'.webp',readFileSync('frontend/assets/'+name+'.webp'),'image/webp')
+add('bgm.mp3',readFileSync('frontend/assets/bgm.mp3'),'audio/mpeg')
 add('site.css',readFileSync('frontend/site.css'),'text/css; charset=utf-8')
 add('app.js',readFileSync('frontend/app.js'),'text/javascript; charset=utf-8')
 writeFileSync('frontend/generated.ts','export const PAGE='+JSON.stringify(page)+';\nexport const ASSETS:Record<string,{version:string,type:string,data:string}>='+JSON.stringify(assets)+';\n')
