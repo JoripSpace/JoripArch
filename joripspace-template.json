@@ -3,7 +3,7 @@
   "template_id": "template_2aba5534362769ff7f457ec1",
   "slug": "jorip-wedding",
   "name": "Jorip 청첩장",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "사진과 예식 정보, 오시는 길, 계좌번호를 담은 모바일 청첩장 템플릿입니다. 하객은 참석 여부를 보내고 방명록에 축하 메시지를 남길 수 있습니다.",
   "category": "general",
   "source_root": ".",
