@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
+  "template_id": "template_1b3c11ed38a0a253ccd07ec1",
   "slug": "jorip-arch",
-  "name": "조립건축",
+  "name": "건축사사무소 Jorip",
   "version": "1.0.0",
-  "description": "건축사사무소 홈페이지 템플릿입니다. 작업 사진이 화면을 채우고, 버튼 하나로 모든 작업을 도면으로 바꿔 볼 수 있으며, 설계 의뢰를 접수합니다.",
-  "category": "general",
+  "description": "건축사사무소를 위한 홈페이지 템플릿입니다. 작업 사진으로 첫 화면을 채우고 버튼 하나로 모든 작업을 도면으로 바꿔 보여 주며 설계 의뢰를 받으세요.",
+  "category": "business",
   "source_root": ".",
   "default_ref": "main",
   "manifest_path": "joripspace-template.json"
