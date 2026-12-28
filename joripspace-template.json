@@ -4,7 +4,7 @@
   "slug": "jorip-arch",
   "name": "건축사사무소 Jorip",
   "version": "1.1.0",
-  "description": "건축사사무소를 위한 홈페이지 템플릿입니다. 작업 사진으로 첫 화면을 채우고 버튼 하나로 모든 작업을 도면으로 바꿔 보여 주며 설계 의뢰를 받으세요.",
+  "description": "건축사사무소를 위한 홈페이지 템플릿입니다. 작업 사진과 도면을 사방으로 끌어 둘러보고 버튼 하나로 화면 전체를 도면으로 바꿔 보여 주며 설계 의뢰를 받으세요.",
   "category": "professional",
   "source_root": ".",
   "default_ref": "main",
