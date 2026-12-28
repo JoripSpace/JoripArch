@@ -11,7 +11,7 @@ function add(name,bytes,type){
 }
 for(const name of readdirSync('frontend/assets').sort())add(name,readFileSync('frontend/assets/'+name),types[name.split('.').pop()])
 add('site.css',readFileSync('frontend/site.css'),'text/css; charset=utf-8')
-add('app.js',readFileSync('frontend/app.js'),'text/javascript; charset=utf-8')
+for(const name of ['app.js','canvas.js'])add(name,readFileSync('frontend/'+name),'text/javascript; charset=utf-8')
 writeFileSync('frontend/generated.ts','export const PAGE='+JSON.stringify(page)+';\nexport const ASSETS:Record<string,{version:string,type:string,data:string}>='+JSON.stringify(assets)+';\n')
 const {slug,version}=JSON.parse(readFileSync('joripspace-template.json','utf8'))
 let installed=version
